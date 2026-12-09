@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Money</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel = "icon" href = "favicon.svg">
+</head>
+<body>
+
+  <header class="header">
+    <button class="hotkeys-toggle" id="hotkeysToggle">☰ Горячие клавиши</button>
+    <nav class="screens-nav">
+      <button class="nav-btn" data-screen="sources">Источники</button>
+      <button class="nav-btn" data-screen="expenses">Расходы</button>
+      <button class="nav-btn" data-screen="summary">Сводка</button>
+    </nav>
+  </header>
+
+  <div class="hotkeys-panel" id="hotkeysPanel">
+    <div class="hotkeys-content">
+      <h3>Горячие клавиши</h3>
+      <ul>
+        <li><kbd>Enter</kbd> создать / подтвердить / открыть баланс</li>
+        <li><kbd>Delete / Backspace</kbd> удалить выбранное</li>
+        <li><kbd>←</kbd> / <kbd>→</kbd> переключить экран (в диалоге — отмена / OK)</li>
+        <li><kbd>↑</kbd> / <kbd>↓</kbd> выбрать верхнее / нижнее</li>
+        <li><kbd>Tab</kbd> открыть / закрыть эту панель</li>
+        <li><kbd>Ctrl + ←</kbd> / <kbd>Ctrl + ↑</kbd> прошлый экран</li>
+        <li><kbd>Ctrl + →</kbd> / <kbd>Ctrl + ↓</kbd> следующий экран</li>
+        <li><kbd>Ctrl + Z</kbd> отменить предыдущее изменение</li>
+        <li><kbd>Ctrl + C</kbd> скопировать</li>
+        <li><kbd>Ctrl + V</kbd> вставить</li>
+      </ul>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- Экран: Источники -->
+    <section class="screen active" id="screen-sources">
+      <div class="balance-bar">
+        <span>Баланс (доход − расход)</span>
+        <strong id="totalBalance">0 ₽</strong>
+      </div>
+
+      <div class="screen-header">
+        <h2>Источники дохода</h2>
+        <button class="btn-add" id="addSource">+ Добавить</button>
+      </div>
+
+      <ul class="list" id="sourcesList"></ul>
+    </section>
+
+    <!-- Экран: Расходы -->
+    <section class="screen" id="screen-expenses">
+      <div class="balance-bar">
+        <span>Всего расходов</span>
+        <strong id="totalExpenses">0 ₽</strong>
+      </div>
+
+      <div class="screen-header">
+        <h2>Расходы</h2>
+        <button class="btn-add" id="addExpense">+ Добавить</button>
+      </div>
+
+      <ul class="list" id="expensesList"></ul>
+    </section>
+
+    <!-- Экран: Сводка -->
+    <section class="screen" id="screen-summary">
+      <div class="screen-header">
+        <h2>Сводка</h2>
+      </div>
+      <div class="summary-grid">
+        <div class="summary-card">
+          <span>Доходы</span>
+          <strong id="sumIncome">0 ₽</strong>
+        </div>
+        <div class="summary-card">
+          <span>Расходы</span>
+          <strong id="sumExpense">0 ₽</strong>
+        </div>
+        <div class="summary-card">
+          <span>Итого</span>
+          <strong id="sumNet">0 ₽</strong>
+        </div>
+        <div class="summary-card">
+          <span>Часов отработано</span>
+          <strong id="sumHours">0 ч</strong>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Модальное окно -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
